@@ -61,7 +61,10 @@ export function autopilotControls(state, skill = 1) {
     ) {
       controls.jump = true;
     } else if (hazard.kind === KIND_KNIFE_FLY) {
-      if (skill > 0.6 && gap < 320 && gap > -100 && turkey.onGround) controls.duck = true;
+      // Stay ducked until the knife has fully passed the turkey's nose: it
+      // clears at gap -118 (its back edge past the turkey's hitbox), so
+      // releasing the duck at -100 stands the turkey up into the blade.
+      if (skill > 0.6 && gap < 320 && gap > -130 && turkey.onGround) controls.duck = true;
       // Airborne when the knife comes in: flap over it instead of landing on it.
       else if (skill > 0.6 && !turkey.onGround && turkey.jumpsUsed === 1 && gap < 220 && gap > -40) {
         controls.jump = true;

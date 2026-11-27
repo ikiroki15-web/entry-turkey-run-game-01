@@ -21,7 +21,9 @@ export const TURKEY = {
   jumpVelocity: -950,
   doubleJumpVelocity: -920,
   gravity: 2100,
-  invulnerableSeconds: 1.8,
+  // A longer breather after a hit: one mistake must not cascade into the
+  // next hazard before the turkey can see it.
+  invulnerableSeconds: 2.2,
 };
 
 export const LIVES = 3;
@@ -38,7 +40,9 @@ export const SPEED = {
   dashSeconds: 3,
 };
 
-/** The farmer behind the turkey. gap is in pixels; 0 means caught. */
+/** The farmer behind the turkey. gap is in pixels; 0 means caught. His pace
+ * sits just above the turkey's base speed, so a steady runner is slowly
+ * caught — sprinting, corn and pie are what open the distance again. */
 export const FARMER = {
   startGap: 340,
   pace: 306,
@@ -57,10 +61,10 @@ export const STAGES = [
 ];
 
 export const SPAWN = {
-  interval: 1.5,
+  interval: 1.65,
   intervalPerStage: -0.15,
-  minInterval: 0.8,
-  doubleChance: 0.22,
+  minInterval: 1.0,
+  doubleChance: 0.14,
 };
 
 export const POINTS = { metre: 10, corn: 25, dodge: 5, feather: 50, pie: 40, cranberry: 100 };

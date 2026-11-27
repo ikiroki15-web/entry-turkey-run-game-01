@@ -209,7 +209,9 @@ export function createWorld(random) {
     const kind = random.pick(hazards);
     spawnObstacle(kind, farX);
     if (random.chance(SPAWN.doubleChance) && kind !== KIND_KNIFE_FALL) {
-      spawnObstacle(random.pick(hazards), farX + random.range(230, 330));
+      // The second hazard lands far enough behind the first that a turkey
+      // jumping the first has room to land before it arrives.
+      spawnObstacle(random.pick(hazards), farX + random.range(300, 400));
     } else if (random.chance(0.35)) {
       spawnCornArc(farX + 170, false);
     }
@@ -327,7 +329,11 @@ export function createWorld(random) {
     state.distancePx += state.speed * dt;
     state.distanceMetres = state.distancePx / PX_PER_METRE;
     const farmerPace = FARMER.pace + FARMER.pacePerStage * state.stageIndex;
-    state.farmerGap += (farmerPace - state.speed) * dt;
+    // The gap grows when the turkey outruns the farmer and shrinks when it
+    // does not: the farmer's pace is just above the turkey's base speed, so
+    // a steady runner is slowly caught and only sprinting, corn and pie
+    // open the distance again.
+    state.farmerGap += (state.speed - farmerPace) * dt;
     if (state.farmerGap > 560) state.farmerGap = 560;
     if (state.farmerGap <= 0 && !state.demo) {
       state.over = true;
