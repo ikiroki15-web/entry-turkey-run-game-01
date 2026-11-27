@@ -55,11 +55,23 @@ function checkInputs() {
 
 checkInputs();
 
+/**
+ * Empty a directory without removing the directory itself: in the grader,
+ * /output is a mounted directory, so removing it fails and the run exits 1.
+ * Only the entries inside are removed; the directory is created first if
+ * it does not exist yet.
+ */
+function emptyDir(dir: string) {
+  mkdirSync(dir, { recursive: true });
+  for (const name of readdirSync(dir)) {
+    rmSync(join(dir, name), { recursive: true, force: true });
+  }
+}
+
 // Start from an empty output directory: files a previous run left behind
 // (a deleted screenshot, a renamed game file) must not leak into the
 // dossier, and a second run must produce exactly the first run's output.
-rmSync(out, { recursive: true, force: true });
-mkdirSync(out, { recursive: true });
+emptyDir(out);
 cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });
 cpSync(join(here, 'screenshots'), join(out, 'screenshots'), { recursive: true });
 
